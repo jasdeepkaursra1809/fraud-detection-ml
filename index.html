@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection</title>
+</head>
+
+<body>
+
+<h2>Fraud Detection System</h2>
+
+<textarea id="input" rows="6" cols="60">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</textarea>
+
+<br><br>
+
+<button onclick="predict()">Predict</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+async function predict() {
+
+    let text = document.getElementById("input").value;
+
+    let arr = text.split(",").map(Number);
+
+    let response = await fetch(
+        "http://127.0.0.1:8001/predict",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                data: arr
+            })
+        }
+    );
+
+    let data = await response.json();
+
+    document.getElementById("result").innerHTML =
+        "Prediction: " + data.prediction +
+        "<br>Probability: " + data.fraud_probability;
+
+}
+
+</script>
+
+</body>
+</html>
